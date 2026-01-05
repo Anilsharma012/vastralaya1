@@ -358,23 +358,48 @@ const ProductsPage = () => {
                         input.onchange = (e: any) => {
                           const files = Array.from(e.target.files as FileList);
                           const maxFileSize = 2 * 1024 * 1024; // 2MB per file
+                          const validFiles: File[] = [];
+                          const currentUrls = formData.images.split(',').filter(u => u.trim());
 
-                          files.forEach((file: any) => {
+                          // Validate files first
+                          for (const file of files) {
                             if (file.size > maxFileSize) {
                               toast({
                                 title: "File too large",
                                 description: `${file.name} is larger than 2MB. Please compress and try again.`,
                                 variant: "destructive"
                               });
-                              return;
+                              continue;
                             }
+                            if (!file.type.startsWith('image/')) {
+                              toast({
+                                title: "Invalid file type",
+                                description: `${file.name} is not a valid image file.`,
+                                variant: "destructive"
+                              });
+                              continue;
+                            }
+                            validFiles.push(file);
+                          }
 
+                          if (validFiles.length === 0) return;
+
+                          // Read all files and update state once
+                          let filesRead = 0;
+                          const newUrls = [...currentUrls];
+
+                          validFiles.forEach((file) => {
                             const reader = new FileReader();
                             reader.onload = (event: any) => {
-                              const dataUrl = event.target.result;
-                              const urls = formData.images.split(',').filter(u => u.trim());
-                              urls.push(dataUrl);
-                              setFormData({ ...formData, images: urls.join(', ') });
+                              newUrls.push(event.target.result);
+                              filesRead++;
+                              if (filesRead === validFiles.length) {
+                                setFormData({ ...formData, images: newUrls.join(', ') });
+                                toast({
+                                  title: "Success",
+                                  description: `${validFiles.length} image(s) uploaded successfully`
+                                });
+                              }
                             };
                             reader.onerror = () => {
                               toast({
@@ -382,6 +407,10 @@ const ProductsPage = () => {
                                 description: `Failed to read ${file.name}`,
                                 variant: "destructive"
                               });
+                              filesRead++;
+                              if (filesRead === validFiles.length) {
+                                setFormData({ ...formData, images: newUrls.join(', ') });
+                              }
                             };
                             reader.readAsDataURL(file);
                           });
