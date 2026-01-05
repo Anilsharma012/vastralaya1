@@ -205,36 +205,43 @@ const ProductsPage = () => {
     setEditingProduct(null);
   };
 
-  const openEditDialog = (product: Product) => {
-    setEditingProduct(product);
-    setFormData({
-      name: product.name,
-      slug: product.slug,
-      description: product.description || "",
-      categoryId: typeof product.categoryId === 'object' ? product.categoryId._id : product.categoryId,
-      subcategoryId: product.subcategoryId ? (typeof product.subcategoryId === 'object' ? product.subcategoryId._id : product.subcategoryId) : "",
-      images: product.images.join(', '),
-      price: product.price.toString(),
-      comparePrice: product.comparePrice?.toString() || "",
-      sku: product.sku,
-      stock: product.stock.toString(),
-      isActive: product.isActive,
-      isFeatured: product.isFeatured,
-      isNewArrival: product.isNewArrival,
-      isBestSeller: product.isBestSeller
-    });
+  const openEditDialog = async (product: Product) => {
+    try {
+      // Fetch full product details to ensure we have all data including sizeChart
+      const fullProduct = await api.get<Product>(`/admin/products/${product._id}`);
 
-    if (product.sizeChart) {
-      setSizeChartFieldNames(product.sizeChart.fieldNames);
-      setSizeChartRows(product.sizeChart.rows);
-      setShowSizeChartForm(true);
-    } else {
-      setSizeChartFieldNames([]);
-      setSizeChartRows([]);
-      setShowSizeChartForm(false);
+      setEditingProduct(fullProduct);
+      setFormData({
+        name: fullProduct.name,
+        slug: fullProduct.slug,
+        description: fullProduct.description || "",
+        categoryId: typeof fullProduct.categoryId === 'object' ? fullProduct.categoryId._id : fullProduct.categoryId,
+        subcategoryId: fullProduct.subcategoryId ? (typeof fullProduct.subcategoryId === 'object' ? fullProduct.subcategoryId._id : fullProduct.subcategoryId) : "",
+        images: fullProduct.images.join(', '),
+        price: fullProduct.price.toString(),
+        comparePrice: fullProduct.comparePrice?.toString() || "",
+        sku: fullProduct.sku,
+        stock: fullProduct.stock.toString(),
+        isActive: fullProduct.isActive,
+        isFeatured: fullProduct.isFeatured,
+        isNewArrival: fullProduct.isNewArrival,
+        isBestSeller: fullProduct.isBestSeller
+      });
+
+      if (fullProduct.sizeChart && fullProduct.sizeChart.fieldNames && fullProduct.sizeChart.fieldNames.length > 0) {
+        setSizeChartFieldNames([...fullProduct.sizeChart.fieldNames]);
+        setSizeChartRows([...fullProduct.sizeChart.rows]);
+        setShowSizeChartForm(true);
+      } else {
+        setSizeChartFieldNames([]);
+        setSizeChartRows([]);
+        setShowSizeChartForm(false);
+      }
+
+      setIsDialogOpen(true);
+    } catch (error) {
+      toast({ title: "Error loading product details", variant: "destructive" });
     }
-
-    setIsDialogOpen(true);
   };
 
   const filteredProducts = products.filter(p => 
