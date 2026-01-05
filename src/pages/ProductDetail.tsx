@@ -363,6 +363,13 @@ const ProductDetail = () => {
   const discount = currentComparePrice ? Math.round(((currentComparePrice - currentPrice) / currentComparePrice) * 100) : 0;
   const categoryName = typeof product.categoryId === 'object' ? product.categoryId?.name : 'Category';
 
+  // Check if sizeChart has valid data
+  const hasSizeChart = product.sizeChart &&
+    Array.isArray(product.sizeChart.fieldNames) &&
+    product.sizeChart.fieldNames.length > 0 &&
+    Array.isArray(product.sizeChart.rows) &&
+    product.sizeChart.rows.length > 0;
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
