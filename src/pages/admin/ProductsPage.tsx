@@ -465,19 +465,27 @@ const ProductsPage = () => {
                         )}
                       </div>
                     ))}
-                    <div 
-                      className="w-20 h-20 border-2 border-dashed rounded-lg flex items-center justify-center cursor-pointer hover:border-primary transition-colors"
+                    <div
+                      className="w-24 h-24 border-2 border-dashed border-muted-foreground rounded-lg flex items-center justify-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors"
                       onClick={() => {
                         const url = prompt('Enter image URL:');
-                        if (url) {
+                        if (url && url.trim()) {
                           const urls = formData.images.split(',').filter(u => u.trim());
-                          urls.push(url);
+                          urls.push(url.trim());
                           setFormData({ ...formData, images: urls.join(', ') });
+                          toast({
+                            title: "Image URL added",
+                            description: "Image preview will appear once loaded"
+                          });
                         }
                       }}
                       data-testid="button-add-image"
+                      title="Add image URL"
                     >
-                      <ImagePlus className="h-6 w-6 text-muted-foreground" />
+                      <div className="text-center">
+                        <ImagePlus className="h-6 w-6 text-muted-foreground mx-auto mb-1" />
+                        <span className="text-xs text-muted-foreground">Add URL</span>
+                      </div>
                     </div>
                   </div>
                   <Input 
