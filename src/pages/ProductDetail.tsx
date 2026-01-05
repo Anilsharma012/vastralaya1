@@ -89,6 +89,9 @@ const ProductDetail = () => {
   });
   const [submittingReview, setSubmittingReview] = useState(false);
 
+  // Size chart modal state
+  const [showSizeChartModal, setShowSizeChartModal] = useState(false);
+
   const isWishlisted = product ? isInWishlist(product._id) : false;
 
   useEffect(() => {
