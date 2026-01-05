@@ -374,12 +374,17 @@ const ProductsPage = () => {
                   <div className="flex flex-wrap gap-3">
                     {formData.images.split(',').filter(url => url.trim()).map((url, index) => (
                       <div key={index} className="relative group">
-                        <img 
-                          src={url.trim()} 
-                          alt={`Product ${index + 1}`}
-                          className="w-20 h-20 object-cover rounded-lg border"
-                          onError={(e) => (e.currentTarget.src = 'https://placehold.co/80x80?text=Image')}
-                        />
+                        <div className="w-20 h-20 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
+                          <img
+                            src={url.trim()}
+                            alt={`Product ${index + 1}`}
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.src = '';
+                              e.currentTarget.parentElement!.innerHTML = '<span class="text-xs text-center">Failed to load</span>';
+                            }}
+                          />
+                        </div>
                         <button
                           type="button"
                           onClick={() => {
