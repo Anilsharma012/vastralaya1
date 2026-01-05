@@ -351,7 +351,6 @@ const ProductsPage = () => {
                         input.onchange = (e: any) => {
                           const files = Array.from(e.target.files as FileList);
                           const maxFileSize = 2 * 1024 * 1024; // 2MB per file
-                          let filesToProcess = 0;
 
                           files.forEach((file: any) => {
                             if (file.size > maxFileSize) {
@@ -362,7 +361,6 @@ const ProductsPage = () => {
                               });
                               return;
                             }
-                            filesToProcess++;
 
                             const reader = new FileReader();
                             reader.onload = (event: any) => {
@@ -389,7 +387,7 @@ const ProductsPage = () => {
                       <Upload className="h-4 w-4" />
                       Upload Images
                     </Button>
-                    <span className="text-xs text-muted-foreground self-center">Or add URLs below</span>
+                    <span className="text-xs text-muted-foreground self-center">Or add image URLs below (recommended)</span>
                   </div>
                   <div className="flex flex-wrap gap-3">
                     {formData.images.split(',').filter(url => url.trim()).map((url, index) => (
