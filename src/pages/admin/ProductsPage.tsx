@@ -426,7 +426,14 @@ const ProductsPage = () => {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => setShowSizeChartForm(!showSizeChartForm)}
+                    onClick={() => {
+                      if (!showSizeChartForm && sizeChartFieldNames.length === 0) {
+                        // Initialize with default fields when first opening
+                        setSizeChartFieldNames(['chest', 'waist', 'length']);
+                        setSizeChartRows([{ size: 'S', chest: '', waist: '', length: '' }]);
+                      }
+                      setShowSizeChartForm(!showSizeChartForm);
+                    }}
                     className="w-full gap-2"
                   >
                     <Settings2 className="h-4 w-4" />
