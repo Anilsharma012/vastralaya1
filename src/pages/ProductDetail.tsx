@@ -510,6 +510,16 @@ const ProductDetail = () => {
                 <Truck className="h-8 w-8 text-primary flex-shrink-0" />
               </div>
 
+              {product.sizeChart && Array.isArray(product.sizeChart.rows) && product.sizeChart.rows.length > 0 && (
+                <button
+                  onClick={() => setShowSizeChartModal(true)}
+                  className="w-full px-4 py-3 border border-primary rounded-lg text-primary font-semibold hover:bg-primary/5 transition-colors"
+                  data-testid="button-view-size-chart"
+                >
+                  📏 SIZE CHART
+                </button>
+              )}
+
               <div className="flex flex-wrap items-center gap-4">
                 <div>
                   <span className="text-sm font-semibold text-foreground block mb-2">QUANTITY</span>
