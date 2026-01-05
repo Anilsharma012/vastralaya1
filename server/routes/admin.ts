@@ -356,7 +356,8 @@ router.post('/products', async (req: AuthRequest, res: Response) => {
       name, slug, description, shortDescription, categoryId, subcategoryId,
       images: images || [], price, comparePrice, sku, stock: stock || 0,
       variants: variants || [], attributes: attributes || {},
-      tags: tags || [], isActive: isActive !== undefined ? isActive : true,
+      tags: tags || [], sizeChart: sizeChart || undefined,
+      isActive: isActive !== undefined ? isActive : true,
       isFeatured: isFeatured || false, isNewArrival: isNewArrival || false, isBestSeller: isBestSeller || false
     });
     
