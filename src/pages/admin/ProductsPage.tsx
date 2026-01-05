@@ -350,13 +350,33 @@ const ProductsPage = () => {
                         input.multiple = true;
                         input.onchange = (e: any) => {
                           const files = Array.from(e.target.files as FileList);
+                          const maxFileSize = 2 * 1024 * 1024; // 2MB per file
+                          let filesToProcess = 0;
+
                           files.forEach((file: any) => {
+                            if (file.size > maxFileSize) {
+                              toast({
+                                title: "File too large",
+                                description: `${file.name} is larger than 2MB. Please compress and try again.`,
+                                variant: "destructive"
+                              });
+                              return;
+                            }
+                            filesToProcess++;
+
                             const reader = new FileReader();
                             reader.onload = (event: any) => {
                               const dataUrl = event.target.result;
                               const urls = formData.images.split(',').filter(u => u.trim());
                               urls.push(dataUrl);
                               setFormData({ ...formData, images: urls.join(', ') });
+                            };
+                            reader.onerror = () => {
+                              toast({
+                                title: "Error reading file",
+                                description: `Failed to read ${file.name}`,
+                                variant: "destructive"
+                              });
                             };
                             reader.readAsDataURL(file);
                           });
