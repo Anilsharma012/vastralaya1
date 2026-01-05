@@ -428,14 +428,22 @@ const ProductsPage = () => {
                   <div className="flex flex-wrap gap-3">
                     {formData.images.split(',').filter(url => url.trim()).map((url, index) => (
                       <div key={index} className="relative group">
-                        <div className="w-20 h-20 rounded-lg border bg-muted flex items-center justify-center overflow-hidden">
+                        <div className="w-24 h-24 rounded-lg border-2 border-border bg-muted flex items-center justify-center overflow-hidden">
                           <img
                             src={url.trim()}
                             alt={`Product ${index + 1}`}
                             className="w-full h-full object-cover"
                             onError={(e) => {
-                              e.currentTarget.src = '';
-                              e.currentTarget.parentElement!.innerHTML = '<span class="text-xs text-center">Failed to load</span>';
+                              const img = e.currentTarget;
+                              img.style.display = 'none';
+                              const parent = img.parentElement;
+                              if (parent && !parent.querySelector('[data-error]')) {
+                                const errorEl = document.createElement('span');
+                                errorEl.setAttribute('data-error', 'true');
+                                errorEl.className = 'text-xs text-center text-muted-foreground px-2';
+                                errorEl.textContent = 'Failed to load';
+                                parent.appendChild(errorEl);
+                              }
                             }}
                           />
                         </div>
@@ -446,13 +454,14 @@ const ProductsPage = () => {
                             urls.splice(index, 1);
                             setFormData({ ...formData, images: urls.join(', ') });
                           }}
-                          className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute -top-2 -right-2 bg-destructive text-destructive-foreground rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity shadow-md"
                           data-testid={`button-remove-image-${index}`}
+                          title="Remove image"
                         >
-                          <X className="h-3 w-3" />
+                          <X className="h-4 w-4" />
                         </button>
                         {index === 0 && (
-                          <span className="absolute bottom-0 left-0 right-0 bg-primary text-primary-foreground text-[10px] text-center py-0.5 rounded-b-lg">Main</span>
+                          <span className="absolute bottom-0 left-0 right-0 bg-primary text-primary-foreground text-[11px] text-center py-1 rounded-b-lg font-semibold">Main</span>
                         )}
                       </div>
                     ))}
