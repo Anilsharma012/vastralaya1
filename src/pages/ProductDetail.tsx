@@ -676,20 +676,20 @@ const ProductDetail = () => {
               </div>
             </TabsContent>
 
-            {product.sizeChart && Array.isArray(product.sizeChart.rows) && product.sizeChart.rows.length > 0 && (
+            {hasSizeChart && (
               <TabsContent value="sizechart" className="pt-6">
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse">
                     <thead>
                       <tr className="border-b">
                         <th className="border p-3 text-left font-semibold bg-secondary/50">Size</th>
-                        {product.sizeChart.fieldNames && product.sizeChart.fieldNames.map(field => (
+                        {product.sizeChart?.fieldNames?.map(field => (
                           <th key={field} className="border p-3 text-left font-semibold bg-secondary/50 capitalize">{field}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
-                      {product.sizeChart.rows.map((row, idx) => (
+                      {product.sizeChart?.rows?.map((row, idx) => (
                         <tr key={idx} className="border-b hover:bg-secondary/30 transition-colors">
                           <td className="border p-3 font-semibold">{row.size}</td>
                           {product.sizeChart?.fieldNames?.map(field => (
