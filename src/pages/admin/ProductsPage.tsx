@@ -133,10 +133,15 @@ const ProductsPage = () => {
       // Auto-generate slug if empty
       const slug = formData.slug.trim() || generateSlug(formData.name);
 
-      // Build size chart if fields exist
-      const sizeChart = sizeChartFieldNames.length > 0 && sizeChartRows.length > 0 ? {
+      // Build size chart only if it has valid data (non-empty rows with actual values)
+      const validRows = sizeChartRows.filter(row => {
+        if (!row.size || !row.size.trim()) return false;
+        return Object.values(row).some((val: any) => val && val.toString().trim());
+      });
+
+      const sizeChart = sizeChartFieldNames.length > 0 && validRows.length > 0 ? {
         fieldNames: sizeChartFieldNames,
-        rows: sizeChartRows.filter(row => row.size)
+        rows: validRows
       } : undefined;
 
       const payload = {
