@@ -199,8 +199,8 @@ const ProductsPage = () => {
       isNewArrival: false,
       isBestSeller: false
     });
-    setSizeChartFieldNames(['chest', 'waist', 'length']);
-    setSizeChartRows([{ size: 'S', chest: '', waist: '', length: '' }]);
+    setSizeChartFieldNames([]);
+    setSizeChartRows([]);
     setShowSizeChartForm(false);
     setEditingProduct(null);
   };
