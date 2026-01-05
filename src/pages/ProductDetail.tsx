@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { Heart, Share2, Truck, RefreshCw, Package, Minus, Plus, ChevronLeft, Instagram, Facebook, Loader2 } from "lucide-react";
+import { Heart, Share2, Truck, RefreshCw, Package, Minus, Plus, ChevronLeft, Instagram, Facebook, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
