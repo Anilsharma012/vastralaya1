@@ -74,8 +74,8 @@ const ProductsPage = () => {
     isBestSeller: false
   });
 
-  const [sizeChartFieldNames, setSizeChartFieldNames] = useState<string[]>(['chest', 'waist', 'length']);
-  const [sizeChartRows, setSizeChartRows] = useState<any[]>([{ size: 'S', chest: '', waist: '', length: '' }]);
+  const [sizeChartFieldNames, setSizeChartFieldNames] = useState<string[]>([]);
+  const [sizeChartRows, setSizeChartRows] = useState<any[]>([]);
   const [showSizeChartForm, setShowSizeChartForm] = useState(false);
 
   const generateSlug = (name: string) => {
