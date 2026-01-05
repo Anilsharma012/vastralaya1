@@ -428,7 +428,7 @@ const ProductsPage = () => {
                   <div className="flex flex-wrap gap-3">
                     {formData.images.split(',').filter(url => url.trim()).map((url, index) => (
                       <div key={index} className="relative group">
-                        <div className="w-24 h-24 rounded-lg border-2 border-border bg-muted flex items-center justify-center overflow-hidden">
+                        <div className="w-24 h-24 rounded-lg border-2 border-border bg-muted flex items-center justify-center overflow-hidden relative">
                           <img
                             src={url.trim()}
                             alt={`Product ${index + 1}`}
@@ -438,10 +438,10 @@ const ProductsPage = () => {
                               img.style.display = 'none';
                               const parent = img.parentElement;
                               if (parent && !parent.querySelector('[data-error]')) {
-                                const errorEl = document.createElement('span');
+                                const errorEl = document.createElement('div');
                                 errorEl.setAttribute('data-error', 'true');
-                                errorEl.className = 'text-xs text-center text-muted-foreground px-2';
-                                errorEl.textContent = 'Failed to load';
+                                errorEl.className = 'text-xs text-center text-muted-foreground absolute inset-0 flex flex-col items-center justify-center px-1 bg-red-50 dark:bg-red-950/20';
+                                errorEl.textContent = '⚠️ Load Failed';
                                 parent.appendChild(errorEl);
                               }
                             }}
