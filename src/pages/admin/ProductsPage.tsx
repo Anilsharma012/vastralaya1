@@ -495,7 +495,11 @@ const ProductsPage = () => {
                     className="text-xs"
                     data-testid="input-product-images" 
                   />
-                  <p className="text-xs text-muted-foreground">First image will be used as the main product image. Separate multiple URLs with commas.</p>
+                  <div className="text-xs text-muted-foreground space-y-1 bg-blue-50 dark:bg-blue-950/20 p-2 rounded border border-blue-200 dark:border-blue-800">
+                    <p className="font-semibold text-blue-900 dark:text-blue-100">💡 Tip: Use external image URLs for best results</p>
+                    <p>First image will be used as the main product image. Separate multiple URLs with commas.</p>
+                    <p className="text-[11px]">Example: https://example.com/image1.jpg, https://example.com/image2.jpg</p>
+                  </div>
                 </div>
 
                 <div className="col-span-2">
