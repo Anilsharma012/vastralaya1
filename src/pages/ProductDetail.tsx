@@ -833,37 +833,37 @@ const ProductDetail = () => {
         </section>
       )}
 
-      <Dialog open={showSizeChartModal} onOpenChange={setShowSizeChartModal}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-size-chart">
-          <DialogHeader>
-            <DialogTitle>Size Chart - {product?.name}</DialogTitle>
-          </DialogHeader>
-          {product?.sizeChart && (
+      {hasSizeChart && (
+        <Dialog open={showSizeChartModal} onOpenChange={setShowSizeChartModal}>
+          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto" data-testid="dialog-size-chart">
+            <DialogHeader>
+              <DialogTitle className="text-xl">Size Chart - {product?.name}</DialogTitle>
+            </DialogHeader>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="border-b">
-                    <th className="border p-3 text-left font-semibold bg-secondary/50">Size</th>
-                    {product.sizeChart.fieldNames && product.sizeChart.fieldNames.map(field => (
-                      <th key={field} className="border p-3 text-left font-semibold bg-secondary/50 capitalize">{field}</th>
+                    <th className="border p-4 text-left font-semibold bg-secondary/50">Size</th>
+                    {product?.sizeChart?.fieldNames?.map(field => (
+                      <th key={field} className="border p-4 text-left font-semibold bg-secondary/50 capitalize">{field}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {product.sizeChart.rows.map((row, idx) => (
+                  {product?.sizeChart?.rows?.map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-secondary/30 transition-colors">
-                      <td className="border p-3 font-semibold">{row.size}</td>
-                      {product.sizeChart?.fieldNames?.map(field => (
-                        <td key={field} className="border p-3 text-muted-foreground">{row[field] || '-'}</td>
+                      <td className="border p-4 font-semibold">{row.size}</td>
+                      {product?.sizeChart?.fieldNames?.map(field => (
+                        <td key={field} className="border p-4 text-muted-foreground">{row[field] || '-'}</td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          )}
-        </DialogContent>
-      </Dialog>
+          </DialogContent>
+        </Dialog>
+      )}
 
       <Footer />
     </div>
