@@ -649,7 +649,7 @@ const ProductDetail = () => {
               >
                 DESCRIPTION
               </TabsTrigger>
-              {product.sizeChart && Array.isArray(product.sizeChart.rows) && product.sizeChart.rows.length > 0 && (
+              {hasSizeChart && (
                 <TabsTrigger
                   value="sizechart"
                   className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-6 py-3"
