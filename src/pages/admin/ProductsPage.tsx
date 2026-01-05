@@ -227,9 +227,11 @@ const ProductsPage = () => {
     if (product.sizeChart) {
       setSizeChartFieldNames(product.sizeChart.fieldNames);
       setSizeChartRows(product.sizeChart.rows);
+      setShowSizeChartForm(true);
     } else {
-      setSizeChartFieldNames(['chest', 'waist', 'length']);
-      setSizeChartRows([{ size: 'S', chest: '', waist: '', length: '' }]);
+      setSizeChartFieldNames([]);
+      setSizeChartRows([]);
+      setShowSizeChartForm(false);
     }
 
     setIsDialogOpen(true);
